@@ -35,34 +35,57 @@
         
     <br>
     <div class="container" id="kudyapi">
-     
-    <h2><b>Celcius to Farennheit Converter</b></h2>
+     <form>
+    <h2><b>Heat Index</b></h2>
     
     <h1 style="font-size: 20px"><b>Type the value of the temperature in Celcius here!</b></h1>
 
     <form action="#">
-        <label for="C">Celcius:</label>
+        <label for="C">Temperature:</label>
         <br>
-        <input type="text" id="C" name="C" placeholder="Enter temperature...">
+        <input type="text" id="T" name="T" placeholder="Enter temperature...">
         <br><br>
 
-    <input type="Submit" id="Submit" name="Submit" value="Submit Application">
+        <label for="C">Humudity:</label>
+        <br>
+        <input type="text" id="H" name="H" placeholder="Enter humidity...">
+        <br><br>
+    <input type="Submit" id="Submit" name="Submit" value="Check" onclick="heatindex()">
     <input type="Reset" id="Reset" name="Reset" value="Clear All">
     
+    </form>
 <script>
+function heatindex(){
+    let T=parseFloat(document.getElementById('T').value);
+    let H=parseFloat(document.getElementById('H').value);
 
-const readline = require('readline');
+    let HI= T + (0.33 * H) - 4;
 
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout
-});
+    status="";
+    switch(true)
+{
+    case (HI<=27):
+        status="Comfortable/Cool";
+        break;
 
-rl.question("Enter temperature in Celsius: ", function(celsius) {
-  const fahrenheit = (parseFloat(celsius) * 9 / 5) + 32;
-  console.log("Temperature in Fahrenheit:", fahrenheit.toFixed(2));
-  rl.close();
-});
+        case (HI<=32):
+        status="Warm";
+        break;
+
+        case (HI<=37):
+        status="Hot";
+        break;
+
+        case (HI<=41):
+        status="Very Hot";
+        break;
+    
+        case (HI>=42):
+        status="Extreme Heat";
+        break;
+}
+    alert(status);
+}
 
 </script>
 
